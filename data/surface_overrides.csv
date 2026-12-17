@@ -10,6 +10,6 @@ discourse,forum.avax.network,skip,,host does not resolve in DNS,2026-12-17
 discourse,research.synthetix.io,skip,,host does not resolve in DNS,2026-12-17
 discourse,forum.apecoin.com,skip,,host does not resolve in DNS,2026-12-17
 discourse,gov.layerzero.network,skip,,host does not resolve in DNS,2026-12-17
-snapshot,aave.eth,skip,,space not found on hub.snapshot.org,2026-12-17
+snapshot,aave.eth,replace,aavedao.eth,"space moved: aave.eth no longer exists, aavedao.eth is the verified Aave DAO space",2026-12-17
 snapshot,pendle.eth,skip,,space not found on hub.snapshot.org,2026-12-17
 snapshot,snx.eth,skip,,space not found on hub.snapshot.org,2026-12-17

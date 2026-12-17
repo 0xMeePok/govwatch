@@ -27,7 +27,7 @@ and caveats.
 
 [`config.daos.example.json`](config.daos.example.json) is generated from that
 data. It watches every DAO token with a live perp that has a Discourse forum or
-Snapshot space that answered when checked on 2026-12-17: **35 sources, 26
+Snapshot space that answered when checked on 2026-12-17: **36 sources, 26
 coins** (ARB, UNI, OP, ENS, LDO, ENA, MNT, STRK, COMP, JUP, SKY, EIGEN and
 more). Venues that have moved or gone are listed in
 [`data/surface_overrides.csv`](data/surface_overrides.csv). Regenerate it with
@@ -136,7 +136,7 @@ traded.
 - **LLM confirmation** for body-only matches (Claude Haiku 4.5 adds roughly a second). Better precision on proposals like "Tokenomics v2" whose buyback is only in the body.
 - **On-chain `ProposalCreated`** via a WebSocket RPC for DAOs that skip the forum.
 - **Hyperliquid WebSocket** for prices instead of the 1 s cache (small gain; the IOC limit already bounds price).
-- **One Snapshot query for all spaces** (`space_in: [...]`). Each space is polled separately today, so the generated config slows every space to 13 s to stay under Snapshot's 100 req/min. A single batched query could poll all of them every 2 s.
+- **One Snapshot query for all spaces** (`space_in: [...]`). Each space is polled separately today, so the generated config slows every space to 14 s to stay under Snapshot's 100 req/min. A single batched query could poll all of them every 2 s.
 - **More source types** from [`data/platform_catalog.csv`](data/platform_catalog.csv): Agora REST, Cosmos x/gov and Polkadot OpenGov cover most of the eligible DAOs that aren't on Discourse or Snapshot.
 
 ## Honest caveats

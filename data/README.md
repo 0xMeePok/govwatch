@@ -26,7 +26,7 @@ Hyperliquid listings move. Treat the numbers as a point-in-time snapshot.
 | DAO-run with a public proposal venue (eligible) | 86 |
 | Eligible **and** a live Hyperliquid perp | 54 |
 | Eligible tokens with a known Snapshot space / Discourse forum | 31 / 31 |
-| Generated govwatch sources (live-checked 2026-12-17) | 35 (18 Discourse, 17 Snapshot), 26 coins |
+| Generated govwatch sources (live-checked 2026-12-17) | 36 (18 Discourse, 18 Snapshot), 26 coins |
 
 Platforms that govwatch doesn't read yet are still catalogued, with API
 endpoints, for future source types: Agora, Governor contracts, Cosmos x/gov,
