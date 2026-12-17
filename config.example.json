@@ -1,0 +1,90 @@
+{
+  // govwatch config. Comments are allowed. Secrets never go in this file:
+  // every "*_file" key names a file (absolute path, or a name resolved inside
+  // $CREDENTIALS_DIRECTORY when run under systemd LoadCredential=).
+
+  "user_agent": "govwatch/1.0",
+  "state_file": "/var/lib/govwatch/state.json",
+  // Create this file (touch) to block all trading instantly; alerts keep working.
+  "kill_switch_file": "/var/lib/govwatch/HALT",
+  // Telegram warning if a source hasn't answered for this long.
+  "source_stale_alert_s": 300,
+
+  "sources": [
+    {
+      "name": "arbitrum-forum",
+      "type": "discourse",
+      // Paste the category page URL. Leave off /c/... to watch the whole forum.
+      "url": "https://forum.arbitrum.foundation/c/proposals/7",
+      "coin": "ARB",
+      // Real-time push (same feed the forum's web UI uses). Keep this on.
+      "messagebus": true,
+      // Safety-net poll of the category listing.
+      "reconcile_interval_ms": 20000
+    },
+    {
+      "name": "arbitrum-snapshot",
+      "type": "snapshot",
+      "space": "arbitrumfoundation.eth",
+      "coin": "ARB",
+      "poll_interval_ms": 5000
+    }
+  ],
+
+  "classifier": {
+    // Score = sum(term weight x hits) x (title_weight for title | body_weight for body).
+    // One title hit on "buyback" = 3 x 3 = 9.
+    "alert_threshold": 6,             // phone alarm + Telegram
+    "trade_threshold": 9,             // eligible to open the long
+    "trade_requires_title_match": true,
+    "title_weight": 3,
+    "body_weight": 1,
+    "max_hits_per_term": 3,
+    "negation_window": 3,             // "pause the ARB buyback" -> negated, never trades
+    "terms": {
+      "buyback*": 3, "buy back*": 3, "buying back": 3, "repurchase*": 2,
+      "token burn*": 3, "burn mechanism*": 3,
+      "burn": 2, "burns": 2, "burned": 2, "burning": 2, "burnt": 2,
+      "fee switch": 2, "supply reduction": 1.5, "deflationary": 1
+    },
+    // Masked out before matching (treasury proposals say "burn rate" constantly).
+    "ignore_phrases": ["burn rate*", "burnout*", "burn out", "burner*", "burndown*", "burn down",
+                       "cash burn", "monthly burn", "net burn", "operational burn"],
+    "negators": ["end", "ends", "ending", "stop*", "paus*", "halt*", "suspend*", "terminat*",
+                 "cancel*", "discontinu*", "sunset*", "reject*", "against", "no", "not", "without",
+                 "remov*", "revok*", "repeal*", "unwind*", "wind down", "winding down"]
+  },
+
+  "trading": {
+    // Rollout: enabled=false (alerts only) -> testnet + dry_run -> testnet live -> mainnet.
+    "enabled": false,
+    "dry_run": true,
+    "network": "testnet",
+    // Address that holds the funds (your main wallet, or the sub-account owner).
+    "account_address": "0x0000000000000000000000000000000000000000",
+    // Set to a sub-account address to trade only that sub-account's balance.
+    "vault_address": "",
+    // API wallet private key (app.hyperliquid.xyz/API). It can trade but cannot withdraw.
+    "agent_key_file": "hl_agent_key",
+    "leverage": 0,                    // 0 = the asset's max leverage
+    "leverage_cap": 10,               // hard ceiling regardless of the above
+    "cross": true,
+    "margin_fraction": 0.5,           // share of withdrawable balance to commit
+    "max_notional_usd": 500,          // hard cap on position size (margin x leverage)
+    "slippage": 0.02,                 // IOC limit = mid x 1.02; won't chase beyond it
+    "stop_loss_pct": 0.05,            // reduce-only stop 5% under fill; 0 disables
+    "expires_after_ms": 10000,        // exchange rejects the order if it arrives later than this
+    "max_event_age_s": 600,           // never trade on proposals older than this (e.g. after downtime)
+    "coin_cooldown_s": 86400,
+    "max_trades_per_day": 2
+  },
+
+  "notify": {
+    "telegram_chat_id": "",
+    "telegram_token_file": "telegram_bot_token",
+    // ntfy topic URL. Self-host ntfy with auth, or use a reserved ntfy.sh topic + token.
+    "ntfy_url": "https://ntfy.sh/CHANGE-ME-long-random-topic-name",
+    "ntfy_token_file": "ntfy_token",
+    "notify_all_new": false           // also Telegram every non-matching new proposal
+  }
+}

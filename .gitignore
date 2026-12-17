@@ -1,0 +1,10 @@
+build/
+config.json
+state.json
+*.tmp
+hl_agent_key
+telegram_bot_token
+ntfy_token
+.DS_Store
+__pycache__/
+~$*.xlsx

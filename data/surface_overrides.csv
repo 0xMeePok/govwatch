@@ -1,0 +1,15 @@
+type,key,action,replacement,reason,checked
+discourse,forum.arbitrum.foundation,replace,https://forum.arbitrum.foundation/c/proposals/7,watch the Proposals category only (less noise than the whole forum),2026-12-17
+discourse,forum.sky.money,replace,https://forum.skyeco.com,301 redirect to forum.skyeco.com,2026-12-17
+discourse,gov.ethena.fi,replace,https://gov.ethenafoundation.com,301 redirect to gov.ethenafoundation.com,2026-12-17
+discourse,www.jupresear.ch,replace,https://discuss.jup.ag,301 redirect to discuss.jup.ag,2026-12-17
+discourse,gov.curve.fi,skip,,redirects to gov.curve.finance which answers 403 to API clients,2026-12-17
+discourse,community.maple.finance,skip,,/latest.json answers 403 to API clients,2026-12-17
+discourse,community.rendernetwork.com,skip,,/latest.json answers 404 (no longer Discourse),2026-12-17
+discourse,forum.avax.network,skip,,host does not resolve in DNS,2026-12-17
+discourse,research.synthetix.io,skip,,host does not resolve in DNS,2026-12-17
+discourse,forum.apecoin.com,skip,,host does not resolve in DNS,2026-12-17
+discourse,gov.layerzero.network,skip,,host does not resolve in DNS,2026-12-17
+snapshot,aave.eth,skip,,space not found on hub.snapshot.org,2026-12-17
+snapshot,pendle.eth,skip,,space not found on hub.snapshot.org,2026-12-17
+snapshot,snx.eth,skip,,space not found on hub.snapshot.org,2026-12-17
